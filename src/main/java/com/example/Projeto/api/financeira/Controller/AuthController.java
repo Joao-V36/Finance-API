@@ -1,8 +1,6 @@
 package com.example.Projeto.api.financeira.Controller;
 
-import com.example.Projeto.api.financeira.Entity.LoginDTO;
-import com.example.Projeto.api.financeira.Entity.RegisterDTO;
-import com.example.Projeto.api.financeira.Entity.User;
+import com.example.Projeto.api.financeira.Entity.*;
 import com.example.Projeto.api.financeira.Repository.UserRepository;
 import com.example.Projeto.api.financeira.Service.JwtService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,6 +36,8 @@ public class AuthController {
         user.setNome(dto.getNome());
         user.setEmail(dto.getEmail());
         user.setPassword(passwordEncoder.encode(dto.getPassword()));
+        user.setRole(UserRole.USER);
+
 
         userRepository.save(user);
 
@@ -57,9 +57,9 @@ public class AuthController {
             return ResponseEntity.status(401).body("Credenciais inválidas.");
         }
 
+        // 🔥 Gerar o token JWT
         String token = jwtService.generateToken(dto.getEmail());
 
-        return ResponseEntity.ok(token);
+        return ResponseEntity.ok(new TokenResponse(token));
     }
-
 }
